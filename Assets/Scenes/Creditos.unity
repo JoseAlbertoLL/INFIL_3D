@@ -618,6 +618,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditosScroll
   velocidad: 50
+  esperaAntesDelMenu: 3
+  nombreEscenaMenu: MainMenu
 --- !u!1 &1228254682
 GameObject:
   m_ObjectHideFlags: 0

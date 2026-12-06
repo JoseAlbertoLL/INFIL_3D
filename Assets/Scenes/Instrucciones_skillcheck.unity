@@ -1430,9 +1430,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Al esconderte en tu partida aparecera un SkillCheck, toca la pantalla en
-    el momento exacto para seguir escondido sigilosamente. Si fallas ocasionaras
-    ruido y llamaras a los guardias.
+  m_text: Al esconderte en tu partida aparecera una prueba de habilidad, toca la
+    pantalla en el momento exacto para seguir escondido sigilosamente. Si fallas
+    ocasionaras ruido y llamaras a los guardias.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e1bcae5b7dfd1ba4f8b53e62777a3193, type: 2}
   m_sharedMaterial: {fileID: -6949667958406147868, guid: e1bcae5b7dfd1ba4f8b53e62777a3193, type: 2}

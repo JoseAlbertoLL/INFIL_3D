@@ -290,9 +290,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Eres un espia que debe investigar esa misteriosa mansi\xF3n que es altamente
-    custiodada, tu objetivo sera encontrar un diamante, no puedes atacar, debes ocultarte
-    y evitar ser detectado"
+  m_text: Eres un espia que debe investigar una misteriosa mansion que es altamente
+    custiodada. Tu objetivo sera encontrar un diamante, no puedes atacar, debes ocultarte
+    y evitar ser detectado
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e1bcae5b7dfd1ba4f8b53e62777a3193, type: 2}
   m_sharedMaterial: {fileID: -6949667958406147868, guid: e1bcae5b7dfd1ba4f8b53e62777a3193, type: 2}

@@ -1,5 +1,4 @@
 
-
 using UnityEngine;
 using TMPro;
 
@@ -20,6 +19,13 @@ public class LockPuzzleManager : MonoBehaviour
     [SerializeField] private string rewardItemName = "LlaveMansion";
     [SerializeField] private Sprite rewardItemIcon;
 
+    [Header("Requisitos")]
+    [SerializeField] private string requiredItem = "Ganzúa";
+    [SerializeField] private DialogueManager dialogueManager;
+    [SerializeField]
+    private string missingItemMessage =
+        "Necesito una ganzúa para abrir esta cerradura";
+
     private int currentPin = 0;
     private int remainingAttempts = 3;
 
@@ -32,6 +38,24 @@ public class LockPuzzleManager : MonoBehaviour
         if (rewardClaimed)
         {
             Debug.Log("Esta cerradura ya fue completada.");
+            return;
+        }
+
+        // Comprobar si el jugador tiene la ganzúa
+        InventoryManager inventory =
+            Object.FindFirstObjectByType<InventoryManager>();
+
+        if (inventory == null || !inventory.HasItem(requiredItem))
+        {
+            if (dialogueManager != null)
+            {
+                dialogueManager.ShowDialogue(missingItemMessage);
+            }
+            else
+            {
+                Debug.LogWarning("No se ha asignado DialogueManager.");
+            }
+
             return;
         }
 
@@ -163,4 +187,5 @@ public class LockPuzzleManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 }
+
 
