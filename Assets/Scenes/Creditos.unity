@@ -629,10 +629,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditosScroll
   velocidad: 50
+<<<<<<< Updated upstream
   esperaAntesDelMenu: 20
   nombreEscenaMenu: MainMenu
   grupoCreditos: {fileID: 1372794349}
   duracionFundido: 2
+=======
+  esperaAntesDelMenu: 3
+  nombreEscenaMenu: MainMenu
+>>>>>>> Stashed changes
 --- !u!1 &1228254682
 GameObject:
   m_ObjectHideFlags: 0
