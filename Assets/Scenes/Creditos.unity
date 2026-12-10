@@ -528,15 +528,18 @@ MonoBehaviour:
     Jazz) (https://pixabay.com/music/crime-scene-gritty-noir-asmr-noir-jazz-520243/)\n\nM\xFAsica
     de fondo del nivel principal\nAvery Alexander - Snake (https://youtu.be/mAVrGO0AJOE?si=HHNznp0LxiSJLARO)\n\nM\xFAsica
     de fondo de los cr\xE9ditos\nSonican - Sneaky Mystery Jazz (https://pixabay.com/music/traditional-jazz-sneaky-mystery-jazz-249801/)\n\nSonido
-    escondite\nu_xjrmmgxfru - Armor Hit Soft 01 (https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-armor-hit-soft-01-266303/)\n\n\n\nAGRADECIMIENTOS\n\nAgradecimientos
-    a Pixabay por proporcionar los recursos auditivos utilizados\ndurante la realizaci\xF3n
-    de este proyecto, agradecer a thewaytofun_ por su tutorial de Blender para realizar
-    la base del personaje y los guardias, y a nathilu por su tutorial para realizar
-    lentes en Blender, agradecer a itch.io y heyheythere por proporcionar los modelos
-    y texturas para la ambientaci\xF3n del juego.\n\n\n\nGracias por jugar.\n\n\n\n\n\n\n\nProyecto
-    realizado para la materia Programaci\xF3n de Videojuegos para\nDispositivos M\xF3viles
-    impartida por el docente Yoshitaro Castro Romo\nen la Universidad Auton\xF3ma
-    de Occidente"
+    escondite\nu_xjrmmgxfru - Armor Hit Soft 01 (https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-armor-hit-soft-01-266303/)\n\nSonido
+    de ganz\xFAa en minijuego\nGear fast lock tap - https://mixkit.co/free-sound-effects/lock/\n\nSonido
+    recoger objeto\nhttps://soundza.com/sound/short-metallic-hit\n\nAGRADECIMIENTOS\n\nAgradecimientos
+    a Pixabay, Mixkit y Soundza por proporcionar los recursos auditivos utilizados\ndurante
+    la realizaci\xF3n de este proyecto, agradecer a thewaytofun_ por su tutorial
+    de Blender para realizar la base del personaje y los guardias, y a nathilu por
+    su tutorial para realizar lentes en Blender, agradecer a itch.io y heyheythere
+    por proporcionar los modelos y texturas para la ambientaci\xF3n del juego, agradecer
+    a Brayan Octavio Valdez Castro de CompuExpress por ser uno de nuestros testers
+    m\xE1s activos.\n\n\n\nGracias por jugar.\n\n\n\n\n\n\n\nProyecto realizado para
+    la materia Programaci\xF3n de Videojuegos para\nDispositivos M\xF3viles impartida
+    por el docente Yoshitaro Castro Romo\nen la Universidad Auton\xF3ma de Occidente"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

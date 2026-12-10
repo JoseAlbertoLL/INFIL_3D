@@ -7,6 +7,9 @@ public class ItemInteraction : MonoBehaviour
     [SerializeField] private string itemName;
     [SerializeField] private Sprite itemIcon;
 
+    [Header("Sonido")]
+    [SerializeField] private AudioSource sonidoRecogida;
+
     private InteractionManager playerInteraction;
 
     private void OnTriggerEnter(Collider other)
@@ -46,6 +49,11 @@ public class ItemInteraction : MonoBehaviour
 
             if (added)
             {
+                if (sonidoRecogida != null)
+                {
+                    sonidoRecogida.Play();
+                }
+
                 Debug.Log($"¡Has recogido: {itemName}!");
                 Destroy(gameObject);
             }

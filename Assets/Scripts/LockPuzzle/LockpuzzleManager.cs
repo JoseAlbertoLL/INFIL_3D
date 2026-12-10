@@ -19,6 +19,10 @@ public class LockPuzzleManager : MonoBehaviour
     [SerializeField] private string rewardItemName = "LlaveMansion";
     [SerializeField] private Sprite rewardItemIcon;
 
+    [Header("Sonido")]
+    [SerializeField] private AudioSource sonidoAcierto;
+    [SerializeField] private AudioSource sonidoCompletado;
+
     [Header("Requisitos")]
     [SerializeField] private string requiredItem = "Ganzúa";
     [SerializeField] private DialogueManager dialogueManager;
@@ -41,7 +45,6 @@ public class LockPuzzleManager : MonoBehaviour
             return;
         }
 
-        // Comprobar si el jugador tiene la ganzúa
         InventoryManager inventory =
             Object.FindFirstObjectByType<InventoryManager>();
 
@@ -159,6 +162,11 @@ public class LockPuzzleManager : MonoBehaviour
         {
             rewardClaimed = true;
 
+            if (sonidoCompletado != null)
+            {
+                sonidoCompletado.Play();
+            }
+
             Debug.Log("¡Has obtenido la llave de la mansión!");
         }
         else
@@ -187,5 +195,3 @@ public class LockPuzzleManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 }
-
-

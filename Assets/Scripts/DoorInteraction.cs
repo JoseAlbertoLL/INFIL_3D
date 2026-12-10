@@ -25,6 +25,9 @@ public class DoorInteraction : MonoBehaviour
     [SerializeField] private float openAngle = 90f;
     [SerializeField] private float openSpeed = 2f;
 
+    [Header("Sonido")]
+    [SerializeField] private AudioSource sonidoApertura;
+
     [Header("Colision de la puerta")]
     [SerializeField] private Collider doorCollider;
 
@@ -104,7 +107,7 @@ public class DoorInteraction : MonoBehaviour
 
         if (inventory == null)
         {
-            Debug.LogError("No se encontró InventoryManager.");
+            Debug.LogError("No se encontrï¿½ InventoryManager.");
             return;
         }
 
@@ -121,10 +124,13 @@ public class DoorInteraction : MonoBehaviour
             return;
         }
 
-        Debug.Log("¡Requisitos cumplidos! Abriendo puerta...");
+        Debug.Log("Â¡Requisitos cumplidos! Abriendo puerta...");
 
         if (doorCollider != null)
             doorCollider.enabled = false;
+
+        if (sonidoApertura != null)
+            sonidoApertura.Play();
 
         isOpening = true;
     }
