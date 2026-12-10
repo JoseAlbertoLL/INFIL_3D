@@ -145,7 +145,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 96395357}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -516,7 +516,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CR\xC9DITOS\n\nDesarrollado por:\n\nJos\xE9 Alberto Luque L\xF3pez\nReynaldo
+  m_text: "\n\n\n\n\n\nINFIL\n\nDesarrollado por:\n\nJos\xE9 Alberto Luque L\xF3pez\nReynaldo
     Daniel Leyva Angulo\nEdgar Estiel Heraldez Le\xF3n\nFredy Omar Rom\xE1n Salas\n\nPROGRAMACI\xD3N\nEdgar
     Estiel Heraldez Le\xF3n\nJos\xE9 Alberto Luque L\xF3pez\nReynaldo Daniel Leyva
     Angulo\n\nDISE\xD1O DE NIVEL\nEdgar Estiel Heraldez Le\xF3n\n\nHISTORIA Y NARRATIVA\nFredy
@@ -524,8 +524,19 @@ MonoBehaviour:
     L\xF3pez\n\nDISE\xD1O DE GUARDIA\nReynaldo Daniel Leyva Angulo\n\nINTERFACES\nFredy
     Omar Rom\xE1n Salas\n\n\nASSETS EXTERNOS\nModelos de muebles y texturas\nheyheythere
     -PSX Mansion Kit (https://heyheythere.itch.io/psx-mansion-kit)\n\nM\xFAsica de
-    fondo del nivel principal\nAvery Alexander - Snake (https://youtu.be/mAVrGO0AJOE?si=HHNznp0LxiSJLARO)\n\nSonido
-    escondite\nu_xjrmmgxfru - Armor Hit Soft 01 (pixabay)\n\n\n\nGracias por jugar.\n\nFIN"
+    fondo del men\xFA de inicio\nKonstantinPazuzuStudio - Gritty Noir (ASMR Noir
+    Jazz) (https://pixabay.com/music/crime-scene-gritty-noir-asmr-noir-jazz-520243/)\n\nM\xFAsica
+    de fondo del nivel principal\nAvery Alexander - Snake (https://youtu.be/mAVrGO0AJOE?si=HHNznp0LxiSJLARO)\n\nM\xFAsica
+    de fondo de los cr\xE9ditos\nSonican - Sneaky Mystery Jazz (https://pixabay.com/music/traditional-jazz-sneaky-mystery-jazz-249801/)\n\nSonido
+    escondite\nu_xjrmmgxfru - Armor Hit Soft 01 (https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-armor-hit-soft-01-266303/)\n\n\n\nAGRADECIMIENTOS\n\nAgradecimientos
+    a Pixabay por proporcionar los recursos auditivos utilizados\ndurante la realizaci\xF3n
+    de este proyecto, agradecer a thewaytofun_ por su tutorial de Blender para realizar
+    la base del personaje y los guardias, y a nathilu por su tutorial para realizar
+    lentes en Blender, agradecer a itch.io y heyheythere por proporcionar los modelos
+    y texturas para la ambientaci\xF3n del juego.\n\n\n\nGracias por jugar.\n\n\n\n\n\n\n\nProyecto
+    realizado para la materia Programaci\xF3n de Videojuegos para\nDispositivos M\xF3viles
+    impartida por el docente Yoshitaro Castro Romo\nen la Universidad Auton\xF3ma
+    de Occidente"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -618,6 +629,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditosScroll
   velocidad: 50
+  esperaAntesDelMenu: 20
+  nombreEscenaMenu: MainMenu
+  grupoCreditos: {fileID: 1372794349}
+  duracionFundido: 2
 --- !u!1 &1228254682
 GameObject:
   m_ObjectHideFlags: 0
@@ -709,6 +724,135 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
+--- !u!1 &1270260185
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1270260187}
+  - component: {fileID: 1270260186}
+  m_Layer: 0
+  m_Name: Audio Source
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1270260186
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270260185}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 3fe4e45514094c94489e41dd42e94042, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 38aec59dcd5aeeb4bb75b7f5c29f630a, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1270260187
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270260185}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 459.48297, y: 275.24762, z: -250.52762}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1372794346
 GameObject:
   m_ObjectHideFlags: 0
@@ -841,7 +985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 726e71c4a3c48154a8b22744fb5db120, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BotonVolverMenu
-  nombreEscenaMenu: MenuPrincipal
+  nombreEscenaMenu: MainMenu
 --- !u!4 &1414041895
 Transform:
   m_ObjectHideFlags: 0
@@ -1229,8 +1373,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1228254683}
-  - {fileID: 96395358}
   - {fileID: 1372794347}
+  - {fileID: 96395358}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1247,3 +1391,4 @@ SceneRoots:
   - {fileID: 2118946766}
   - {fileID: 687135551}
   - {fileID: 1414041895}
+  - {fileID: 1270260187}
