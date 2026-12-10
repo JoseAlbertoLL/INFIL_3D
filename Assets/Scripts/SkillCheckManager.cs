@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -12,25 +13,28 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
     [SerializeField] private RectTransform backgroundBar;
 
     [Header("Configuración")]
-    [SerializeField] private float indicatorSpeed = 350f; // Velocidad de movimiento
-    [SerializeField] private float noiseRadiusOnFail = 8f; // Radio del ruido si falla
-    [SerializeField] private float minWaitBetweenChecks = 2f; // Tiempo mínimo para el siguiente skillcheck
-    [SerializeField] private float maxWaitBetweenChecks = 4f; // Tiempo máximo para el siguiente skillcheck
+    [SerializeField] private float indicatorSpeed = 350f;
+    [SerializeField] private float noiseRadiusOnFail = 8f;
+    [SerializeField] private float minWaitBetweenChecks = 2f;
+    [SerializeField] private float maxWaitBetweenChecks = 4f;
+    [SerializeField] private float skillCheckTime = 5f;
 
     private bool isRunning = false;
     private bool isHidingLoopActive = false;
+
     private float direction = 1f;
     private float minX, maxX;
-    
+    private float skillCheckTimer;
+
     private Transform playerTransform;
-    private StealthHiding currentStealthHiding; // Referencia al script del jugador
+    private StealthHiding currentStealthHiding;
 
     void Awake()
     {
         if (skillCheckPanel != null)
             skillCheckPanel.SetActive(false);
     }
-    
+
     void Start()
     {
         if (skillCheckPanel != null)
@@ -46,36 +50,55 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
 
     void Update()
     {
-        // Si el jugador sale del escondite mientras el bucle está activo, detenemos todo
-        if (isHidingLoopActive && currentStealthHiding != null && !currentStealthHiding.IsHidden)
+        // Detener el bucle si el jugador sale del escondite
+        if (isHidingLoopActive &&
+            currentStealthHiding != null &&
+            !currentStealthHiding.IsHidden)
         {
             StopHidingLoop();
         }
 
         if (!isRunning) return;
 
-        // Mover el indicador de izquierda a derecha
-        float movement = indicatorSpeed * direction * Time.deltaTime;
-        indicator.anchoredPosition += new Vector2(movement, 0f);
+        // Contador del tiempo límite
+        skillCheckTimer -= Time.deltaTime;
 
-        // Invertir dirección o fallar automáticamente si llega al borde exterior
+        if (skillCheckTimer <= 0f)
+        {
+            Debug.Log("¡Tiempo agotado! Skillcheck fallido.");
+            EvaluateSkillCheck(true);
+            return;
+        }
+
+        // Mover el indicador
+        float movement =
+            indicatorSpeed * direction * Time.deltaTime;
+
+        indicator.anchoredPosition +=
+            new Vector2(movement, 0f);
+
+        // Cambiar dirección al llegar a los extremos
         if (indicator.anchoredPosition.x >= maxX)
         {
-            indicator.anchoredPosition = new Vector2(maxX, indicator.anchoredPosition.y);
+            indicator.anchoredPosition =
+                new Vector2(maxX, indicator.anchoredPosition.y);
+
             direction = -1f;
         }
         else if (indicator.anchoredPosition.x <= minX)
         {
-            indicator.anchoredPosition = new Vector2(minX, indicator.anchoredPosition.y);
+            indicator.anchoredPosition =
+                new Vector2(minX, indicator.anchoredPosition.y);
+
             direction = 1f;
         }
     }
 
-    // Método para iniciar el proceso cuando el jugador se esconde
     public void StartSkillCheck(Transform player)
     {
         playerTransform = player;
-        currentStealthHiding = player.GetComponent<StealthHiding>();
+        currentStealthHiding =
+            player.GetComponent<StealthHiding>();
 
         if (!isHidingLoopActive)
         {
@@ -84,22 +107,23 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
         }
     }
 
-    // Bucle que lanza skillchecks de forma repetitiva mientras esté escondido
     private IEnumerator SkillCheckLoop()
     {
-        while (currentStealthHiding != null && currentStealthHiding.IsHidden)
+        while (currentStealthHiding != null &&
+               currentStealthHiding.IsHidden)
         {
-            // Esperar un tiempo aleatorio antes de lanzar el siguiente skillcheck
-            float waitTime = Random.Range(minWaitBetweenChecks, maxWaitBetweenChecks);
+            float waitTime = Random.Range(
+                minWaitBetweenChecks,
+                maxWaitBetweenChecks
+            );
+
             yield return new WaitForSeconds(waitTime);
 
-            // Verificar de nuevo por si salió del escondite durante la espera
-            if (!currentStealthHiding.IsHidden) break;
+            if (!currentStealthHiding.IsHidden)
+                break;
 
-            // Iniciar un skillcheck individual
             TriggerSingleSkillCheck();
 
-            // Esperar a que el jugador responda (mientras isRunning sea true)
             yield return new WaitWhile(() => isRunning);
         }
 
@@ -111,8 +135,14 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
         isRunning = true;
         direction = 1f;
 
+        // Reiniciar el temporizador
+        skillCheckTimer = skillCheckTime;
+
         if (indicator != null)
-            indicator.anchoredPosition = new Vector2(minX, indicator.anchoredPosition.y);
+        {
+            indicator.anchoredPosition =
+                new Vector2(minX, indicator.anchoredPosition.y);
+        }
 
         if (skillCheckPanel != null)
             skillCheckPanel.SetActive(true);
@@ -126,8 +156,14 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
         {
             float barWidth = backgroundBar.rect.width;
             float zoneWidth = targetZone.rect.width;
-            float randomX = Random.Range(-barWidth / 2f + zoneWidth, barWidth / 2f - zoneWidth);
-            targetZone.anchoredPosition = new Vector2(randomX, targetZone.anchoredPosition.y);
+
+            float randomX = Random.Range(
+                -barWidth / 2f + zoneWidth,
+                barWidth / 2f - zoneWidth
+            );
+
+            targetZone.anchoredPosition =
+                new Vector2(randomX, targetZone.anchoredPosition.y);
         }
     }
 
@@ -138,7 +174,7 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
         EvaluateSkillCheck();
     }
 
-    private void EvaluateSkillCheck()
+    private void EvaluateSkillCheck(bool timedOut = false)
     {
         isRunning = false;
 
@@ -146,10 +182,18 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
             skillCheckPanel.SetActive(false);
 
         float indicatorX = indicator.anchoredPosition.x;
-        float targetMin = targetZone.anchoredPosition.x - (targetZone.rect.width / 2f);
-        float targetMax = targetZone.anchoredPosition.x + (targetZone.rect.width / 2f);
 
-        bool success = indicatorX >= targetMin && indicatorX <= targetMax;
+        float targetMin =
+            targetZone.anchoredPosition.x -
+            (targetZone.rect.width / 2f);
+
+        float targetMax =
+            targetZone.anchoredPosition.x +
+            (targetZone.rect.width / 2f);
+
+        bool success = !timedOut &&
+                       indicatorX >= targetMin &&
+                       indicatorX <= targetMax;
 
         if (success)
         {
@@ -158,10 +202,13 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
         else
         {
             Debug.Log("¡Skillcheck FALLIDO! Haciendo ruido...");
-            
+
             if (playerTransform != null)
             {
-                SistemaRuido.EmitirRuido(playerTransform.position, noiseRadiusOnFail);
+                SistemaRuido.EmitirRuido(
+                    playerTransform.position,
+                    noiseRadiusOnFail
+                );
             }
         }
     }
@@ -170,6 +217,7 @@ public class SkillCheckManager : MonoBehaviour, IPointerDownHandler
     {
         isHidingLoopActive = false;
         isRunning = false;
+
         StopAllCoroutines();
 
         if (skillCheckPanel != null)
