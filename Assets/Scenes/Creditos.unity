@@ -530,6 +530,8 @@ MonoBehaviour:
     de fondo de los cr\xE9ditos\nSonican - Sneaky Mystery Jazz (https://pixabay.com/music/traditional-jazz-sneaky-mystery-jazz-249801/)\n\nSonido
     escondite\nu_xjrmmgxfru - Armor Hit Soft 01 (https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-armor-hit-soft-01-266303/)\n\nSonido
     de ganz\xFAa en minijuego\nGear fast lock tap - https://mixkit.co/free-sound-effects/lock/\n\nSonido
+    ganzua minijuego completado\nKieran Kreegan - (https://pixabay.com/sound-effects/household-key-twist-in-lock-47832/)\n\nSonido
+    puerta abierta\nDRAGON STUDIO - Opening door (https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-opening-door-450444/)\n\nSonido
     recoger objeto\nhttps://soundza.com/sound/short-metallic-hit\n\nAGRADECIMIENTOS\n\nAgradecimientos
     a Pixabay, Mixkit y Soundza por proporcionar los recursos auditivos utilizados\ndurante
     la realizaci\xF3n de este proyecto, agradecer a thewaytofun_ por su tutorial
@@ -632,6 +634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditosScroll
   velocidad: 50
+  limiteFinal: 4190
   esperaAntesDelMenu: 20
   nombreEscenaMenu: MainMenu
   grupoCreditos: {fileID: 1372794349}

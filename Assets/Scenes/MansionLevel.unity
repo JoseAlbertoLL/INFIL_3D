@@ -21706,7 +21706,7 @@ MonoBehaviour:
   requiresDiamond: 1
   requiredDiamond: Diamante
   dialogueManager: {fileID: 1098126608}
-  missingKeyMessage: Necesito una llave para abrir esta puerta.
+  missingKeyMessage: Necesito la llave de la salida para abrir esta puerta.
   missingDiamondMessage: No puedo irme sin recuperar el diamante.
   doorPivot: {fileID: 297540804}
   openAngle: 90
@@ -32374,6 +32374,7 @@ MonoBehaviour:
   noiseRadiusOnFail: 8
   minWaitBetweenChecks: 2
   maxWaitBetweenChecks: 4
+  skillCheckTime: 5
 --- !u!1 &1642650627
 GameObject:
   m_ObjectHideFlags: 0
@@ -36518,6 +36519,7 @@ MonoBehaviour:
   noiseRadiusOnFail: 8
   minWaitBetweenChecks: 2
   maxWaitBetweenChecks: 4
+  skillCheckTime: 5
 --- !u!4 &1875476816
 Transform:
   m_ObjectHideFlags: 0
